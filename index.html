@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synapse OS</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  background:#070A12;
+  color:#fff;
+  display:flex;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:#111827;
+  padding:20px;
+  border-right:1px solid rgba(255,255,255,0.05);
+}
+
+.sidebar h2{
+  color:#4da6ff;
+  margin-bottom:20px;
+}
+
+.sidebar button{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  background:none;
+  border:none;
+  color:#aaa;
+  text-align:left;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.sidebar button:hover{
+  color:#fff;
+}
+
+/* MAIN */
+.main{
+  flex:1;
+  padding:20px;
+  overflow-y:auto;
+}
+
+/* TOP BAR */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+}
+
+.topbar h1{
+  font-size:22px;
+  color:#fff;
+}
+
+.badge{
+  padding:6px 12px;
+  background:#4da6ff;
+  border-radius:20px;
+  font-size:12px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+
+/* CARD */
+.card{
+  background:#111827;
+  padding:15px;
+  border-radius:12px;
+  transition:0.2s;
+  cursor:pointer;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  background:#1f2937;
+}
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.stat{
+  background:#111827;
+  padding:15px;
+  border-radius:12px;
+}
+
+.stat h3{
+  color:#4da6ff;
+}
+
+/* ACTIVITY */
+.activity{
+  margin-top:20px;
+  background:#111827;
+  padding:15px;
+  border-radius:12px;
+}
+
+.item{
+  padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  font-size:14px;
+}
+
+/* QUICK ACTIONS */
+.actions{
+  display:flex;
+  gap:10px;
+  margin:15px 0;
+}
+
+.actions button{
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  color:#fff;
+}
+
+.ai-btn{background:#b84dff;}
+.market-btn{background:#22c55e;}
+.chat-btn{background:#4da6ff;}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>Synapse OS</h2>
+
+  <button onclick="openApp('dashboard')">Dashboard</button>
+  <button onclick="openApp('ai')">AION Core</button>
+  <button onclick="openApp('market')">QuickCart</button>
+  <button onclick="openApp('chat')">SignalX</button>
+  <button onclick="openApp('projects')">Projects</button>
+  <button onclick="openApp('settings')">Settings</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="topbar">
+  <h1 id="title">System Dashboard</h1>
+  <div class="badge">ONLINE</div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <h3>12</h3>
+    <p>Active Apps</p>
+  </div>
+
+  <div class="stat">
+    <h3>4</h3>
+    <p>Core Systems</p>
+  </div>
+
+  <div class="stat">
+    <h3>98%</h3>
+    <p>System Health</p>
+  </div>
+
+  <div class="stat">
+    <h3>1.2k</h3>
+    <p>Users (simulated)</p>
+  </div>
+</div>
+
+<!-- QUICK ACTIONS -->
+<div class="actions">
+  <button class="ai-btn" onclick="launch('AI')">Launch AI</button>
+  <button class="market-btn" onclick="launch('Market')">Open Market</button>
+  <button class="chat-btn" onclick="launch('Chat')">Open Chat</button>
+</div>
+
+<!-- APP GRID -->
+<div class="grid">
+
+  <div class="card" onclick="launch('AION Core')">
+    <h3>🤖 AION Core</h3>
+    <p>AI Intelligence System</p>
+  </div>
+
+  <div class="card" onclick="launch('QuickCart')">
+    <h3>🛒 QuickCart</h3>
+    <p>Marketplace Engine</p>
+  </div>
+
+  <div class="card" onclick="launch('SignalX')">
+    <h3>💬 SignalX</h3>
+    <p>Communication System</p>
+  </div>
+
+  <div class="card" onclick="launch('Nexora Finance')">
+    <h3>💸 Nexora</h3>
+    <p>Finance Dashboard</p>
+  </div>
+
+  <div class="card" onclick="launch('DataVault')">
+    <h3>📊 DataVault</h3>
+    <p>Analytics Engine</p>
+  </div>
+
+  <div class="card" onclick="launch('SkillForge')">
+    <h3>🎓 SkillForge</h3>
+    <p>Learning System</p>
+  </div>
+
+</div>
+
+<!-- ACTIVITY -->
+<div class="activity">
+  <h3>System Activity</h3>
+
+  <div class="item">✔ AION Core initialized</div>
+  <div class="item">✔ Marketplace engine loaded</div>
+  <div class="item">✔ SignalX connected</div>
+  <div class="item">✔ Dashboard sync complete</div>
+
+</div>
+
+</div>
+
+<script>
+
+function openApp(app){
+  document.getElementById("title").innerText = app + " Module";
+
+  addActivity("Opened " + app);
+}
+
+function launch(app){
+  alert("Launching " + app + " (demo mode)");
+
+  addActivity(app + " launched");
+}
+
+function addActivity(text){
+
+  const box = document.querySelector(".activity");
+
+  const item = document.createElement("div");
+  item.className = "item";
+  item.innerText = "✔ " + text;
+
+  box.appendChild(item);
+}
+
+</script>
+
+</body>
+</html>
